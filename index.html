@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PawCatCafe — Where Cats & Coffee Meet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Matcha Palette */
+  --m-deep:    #1c2b1a;   /* darkest forest */
+  --m-dark:    #2d3d28;   /* deep moss */
+  --m-mid:     #4a5e3e;   /* true matcha */
+  --m-sage:    #6b7f5a;   /* sage */
+  --m-muted:   #8fa07a;   /* muted green */
+  --m-dust:    #b5c4a0;   /* dusty sage */
+  --m-light:   #d4e0c4;   /* light matcha */
+  --m-pale:    #e8f0df;   /* pale tea */
+  --m-foam:    #f2f5ec;   /* matcha foam */
+
+  /* Warm neutrals */
+  --w-cream:   #f7f2e8;   /* warm cream */
+  --w-rice:    #ede8db;   /* rice paper */
+  --w-sand:    #d4cbb8;   /* sand */
+  --w-bark:    #7a6a52;   /* wood */
+
+  /* Gold accent */
+  --gold:      #c9a84c;
+  --gold-lt:   #e8cc80;
+
+  --text:      #1c2b1a;
+  --text-md:   #4a5e3e;
+  --text-lt:   #6b7f5a;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--w-cream);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CURSOR ── */
+#cur { width:10px; height:10px; background:var(--m-mid); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .15s,height .15s,background .15s; }
+#cur-r { width:34px; height:34px; border:1.5px solid var(--m-sage); border-radius:50%; position:fixed; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:left .12s ease,top .12s ease,width .2s,height .2s; opacity:.5; }
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:200;
+  padding:1.4rem 5rem;
+  display:flex; justify-content:space-between; align-items:center;
+  transition:all .4s;
+}
+nav.scrolled {
+  background:rgba(28,43,26,.95);
+  backdrop-filter:blur(16px);
+  padding:1rem 5rem;
+  border-bottom:1px solid rgba(181,196,160,.12);
+}
+.nav-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem; font-weight:600;
+  color:var(--w-cream); text-decoration:none; letter-spacing:.04em;
+}
+.nav-logo span { color:var(--m-dust); font-style:italic; }
+.nav-links { display:flex; gap:2.8rem; list-style:none; }
+.nav-links a {
+  color:rgba(247,242,232,.7); text-decoration:none;
+  font-size:.8rem; font-weight:400; letter-spacing:.1em; text-transform:uppercase;
+  transition:color .2s;
+}
+.nav-links a:hover { color:var(--m-dust); }
+.nav-pill {
+  background:transparent !important;
+  border:1px solid rgba(181,196,160,.4) !important;
+  color:var(--m-dust) !important; opacity:1 !important;
+  padding:.5rem 1.4rem; border-radius:100px;
+  transition:background .2s,border-color .2s !important;
+}
+.nav-pill:hover { background:rgba(181,196,160,.12) !important; border-color:var(--m-dust) !important; }
+
+/* ── HERO ── */
+#hero {
+  min-height:100vh;
+  background:var(--m-deep);
+  display:flex; align-items:center;
+  position:relative; overflow:hidden;
+}
+.hero-texture {
+  position:absolute; inset:0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(107,127,90,.06) 60px),
+    repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(107,127,90,.06) 60px);
+}
+.hero-glow {
+  position:absolute;
+  width:700px; height:700px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(74,94,62,.35) 0%, transparent 70%);
+  top:50%; left:58%; transform:translate(-50%,-50%);
+}
+.hero-c { position:relative; z-index:2; padding:0 5rem; max-width:720px; }
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.72rem; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--m-dust); margin-bottom:2.2rem;
+}
+.hero-eyebrow::before { content:''; width:32px; height:1px; background:var(--m-sage); }
+h1.hero-h {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,6.5vw,6rem);
+  font-weight:400; line-height:1.02;
+  color:var(--w-cream); margin-bottom:1.8rem;
+}
+h1.hero-h em { font-style:italic; color:var(--m-dust); }
+.hero-p {
+  color:rgba(212,224,196,.65);
+  font-size:1.05rem; line-height:1.75;
+  max-width:440px; margin-bottom:3rem;
+  font-weight:300;
+}
+.hero-actions { display:flex; gap:1.2rem; align-items:center; flex-wrap:wrap; }
+.btn-solid {
+  background:var(--m-mid);
+  border:1px solid var(--m-sage);
+  color:var(--w-cream);
+  padding:.85rem 2rem; border-radius:4px;
+  font-size:.9rem; font-weight:400; letter-spacing:.04em;
+  text-decoration:none; cursor:none;
+  transition:background .2s, transform .15s;
+  display:inline-block;
+}
+.btn-solid:hover { background:var(--m-sage); transform:translateY(-2px); }
+.btn-line {
+  color:rgba(212,224,196,.7);
+  font-size:.9rem; text-decoration:none; cursor:none;
+  display:inline-flex; align-items:center; gap:8px;
+  letter-spacing:.04em;
+  transition:color .2s;
+}
+.btn-line:hover { color:var(--m-dust); }
+.btn-line::after { content:'→'; transition:transform .2s; }
+.btn-line:hover::after { transform:translateX(4px); }
+
+/* matcha powder decoration */
+.hero-img-wrap {
+  position:absolute; right:0; top:0; bottom:0; width:48%;
+  overflow:hidden;
+}
+.hero-photo {
+  width:100%; height:100%; object-fit:cover;
+  opacity:.55;
+  filter:saturate(0.7);
+}
+.hero-img-wrap::before {
+  content:'';
+  position:absolute; inset:0; z-index:1;
+  background:linear-gradient(to right, var(--m-deep) 0%, rgba(28,43,26,.2) 60%, transparent 100%);
+}
+.hero-img-wrap .hero-img-ring {
+  position:absolute; border-radius:50%; border:1px solid rgba(107,127,90,.25);
+  z-index:2; pointer-events:none;
+}
+.hero-img-wrap .r1-svg { width:380px;height:380px; top:50%;left:50%;transform:translate(-50%,-50%); }
+.hero-img-wrap .r2-svg { width:280px;height:280px; top:50%;left:50%;transform:translate(-50%,-50%); border-style:dashed; animation:spin 40s linear infinite; }
+@keyframes spin { to { transform:translate(-50%,-50%) rotate(360deg); } }
+
+/* ── STATS ── */
+.stats {
+  background:var(--m-dark);
+  border-top:1px solid rgba(181,196,160,.1);
+  border-bottom:1px solid rgba(181,196,160,.1);
+  display:grid; grid-template-columns:repeat(4,1fr);
+}
+.stat {
+  padding:2.2rem 1rem; text-align:center;
+  border-right:1px solid rgba(181,196,160,.08);
+}
+.stat:last-child { border-right:none; }
+.stat-n {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem; font-weight:600;
+  color:var(--m-dust); display:block; line-height:1;
+}
+.stat-l {
+  font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(212,224,196,.45); margin-top:.4rem; display:block;
+}
+
+/* ── SECTIONS ── */
+section { padding:7rem 5rem; }
+.eyebrow {
+  font-size:.72rem; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--m-sage); display:flex; align-items:center; gap:10px;
+  margin-bottom:1rem;
+}
+.eyebrow::before { content:''; width:28px; height:1px; background:var(--m-muted); }
+h2.sh {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,4vw,3.4rem); font-weight:400; line-height:1.1;
+  color:var(--m-deep); margin-bottom:1.2rem;
+}
+h2.sh em { font-style:italic; color:var(--m-mid); }
+h2.sh-lt { color:var(--w-cream); }
+h2.sh-lt em { color:var(--m-dust); }
+.sub {
+  font-size:1rem; line-height:1.75; color:var(--text-lt);
+  max-width:480px; font-weight:300;
+}
+.sub-lt { color:rgba(212,224,196,.6); }
+
+/* ── ABOUT ── */
+#about { background:var(--w-cream); }
+.about-wrap {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:6rem; align-items:center;
+  max-width:1140px; margin:0 auto;
+}
+.about-img-wrap { position:relative; }
+.about-img {
+  width:100%; aspect-ratio:3/4;
+  background:var(--m-pale);
+  border:1px solid var(--m-light);
+  border-radius:2px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9rem;
+  position:relative; overflow:hidden;
+}
+.about-img::after {
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(160deg, rgba(74,94,62,.1) 0%, transparent 50%);
+}
+.about-tag {
+  position:absolute; bottom:-1.2rem; right:-1.2rem;
+  background:var(--m-deep);
+  border:1px solid rgba(181,196,160,.2);
+  border-radius:2px; padding:1.4rem 1.6rem;
+  box-shadow:0 12px 40px rgba(28,43,26,.3);
+}
+.about-tag strong {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem; color:var(--m-dust);
+  display:block; line-height:1;
+}
+.about-tag span { font-size:.72rem; color:rgba(212,224,196,.5); letter-spacing:.08em; display:block; margin-top:.2rem; }
+.feats {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:.8rem; margin-top:2.8rem;
+}
+.feat {
+  background:var(--m-foam);
+  border:1px solid var(--m-light);
+  border-radius:2px; padding:1.3rem;
+  transition:border-color .2s, transform .2s;
+}
+.feat:hover { border-color:var(--m-sage); transform:translateY(-3px); }
+.feat i { font-size:1.5rem; display:block; margin-bottom:.6rem; }
+.feat h4 { font-size:.88rem; font-weight:500; color:var(--m-dark); margin-bottom:.3rem; }
+.feat p { font-size:.78rem; color:var(--text-lt); line-height:1.5; }
+
+/* ── MENU ── */
+#menu { background:var(--m-foam); }
+.menu-top {
+  display:flex; justify-content:space-between; align-items:flex-end;
+  max-width:1140px; margin:0 auto 3rem; flex-wrap:wrap; gap:1.5rem;
+}
+.tabs {
+  display:flex; gap:0;
+  border:1px solid var(--m-light); border-radius:2px; overflow:hidden;
+}
+.tab {
+  padding:.55rem 1.4rem;
+  font-size:.8rem; letter-spacing:.06em; text-transform:uppercase;
+  border:none; background:transparent;
+  color:var(--text-lt); cursor:none;
+  transition:background .2s, color .2s;
+  border-right:1px solid var(--m-light);
+}
+.tab:last-child { border-right:none; }
+.tab.on { background:var(--m-mid); color:var(--w-cream); }
+.menu-g {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.5rem; max-width:1140px; margin:0 auto;
+}
+.mc {
+  background:var(--w-cream);
+  border:1px solid var(--m-light); border-radius:2px;
+  overflow:hidden;
+  transition:transform .25s, box-shadow .25s;
+}
+.mc:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(28,43,26,.1); }
+.mc-img {
+  height:180px; background:var(--m-pale);
+  display:flex; align-items:center; justify-content:center;
+  font-size:3.8rem; position:relative;
+}
+.mc-badge {
+  position:absolute; top:.9rem; left:.9rem;
+  background:var(--m-mid); color:var(--m-foam);
+  font-size:.65rem; letter-spacing:.08em; text-transform:uppercase;
+  padding:.3rem .7rem; border-radius:1px;
+}
+.mc-body { padding:1.4rem; }
+.mc-body h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem; font-weight:600;
+  color:var(--m-deep); margin-bottom:.4rem;
+}
+.mc-body p { font-size:.8rem; color:var(--text-lt); line-height:1.55; margin-bottom:1.1rem; font-weight:300; }
+.mc-foot { display:flex; justify-content:space-between; align-items:center; }
+.price {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem; color:var(--m-mid); font-weight:600;
+}
+.add {
+  width:34px; height:34px;
+  background:var(--m-pale); border:1px solid var(--m-light);
+  color:var(--m-mid); font-size:1.2rem;
+  display:flex; align-items:center; justify-content:center;
+  border-radius:50%; cursor:none;
+  transition:background .2s, border-color .2s, transform .15s;
+}
+.add:hover { background:var(--m-mid); border-color:var(--m-mid); color:var(--w-cream); transform:scale(1.1); }
+
+/* ── CATS ── */
+#cats { background:var(--m-dark); }
+.cats-g {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1.2rem; margin-top:3rem;
+  max-width:1140px; margin-left:auto; margin-right:auto;
+}
+.cc {
+  border:1px solid rgba(181,196,160,.12);
+  border-radius:2px; overflow:hidden; text-align:center;
+  transition:transform .25s, border-color .25s;
+  background:rgba(74,94,62,.15);
+}
+.cc:hover { transform:translateY(-8px); border-color:rgba(181,196,160,.35); }
+.cc-img {
+  height:200px; background:rgba(28,43,26,.5);
+  display:flex; align-items:center; justify-content:center;
+  font-size:5rem; overflow:hidden;
+}
+.cc-body { padding:1.3rem 1rem; }
+.cc-body h3 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem; color:var(--w-cream); margin-bottom:.3rem;
+}
+.cc-body p { font-size:.78rem; color:rgba(212,224,196,.5); margin-bottom:.9rem; font-weight:300; }
+.cc-pill {
+  display:inline-block;
+  border:1px solid rgba(181,196,160,.2);
+  color:var(--m-dust); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase;
+  padding:.25rem .9rem; border-radius:100px;
+}
+
+/* ── GALLERY ── */
+#gallery { background:var(--w-rice); padding:5rem 5rem; }
+.gal-head { max-width:1140px; margin:0 auto 2.5rem; }
+.gal-g {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  grid-template-rows:220px 220px;
+  gap:.8rem;
+  max-width:1140px; margin:0 auto;
+}
+.gi {
+  background:var(--m-pale); border:1px solid var(--m-light);
+  border-radius:2px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:3rem; position:relative; overflow:hidden;
+  cursor:none; transition:transform .25s;
+}
+.gi:hover { transform:scale(1.02); z-index:2; }
+.gi:hover .go { opacity:1; }
+.gi.w2 { grid-column:span 2; font-size:5rem; }
+.gi.h2 { grid-row:span 2; font-size:5.5rem; }
+.go {
+  position:absolute; inset:0;
+  background:rgba(28,43,26,.6);
+  opacity:0; transition:opacity .25s;
+  display:flex; align-items:center; justify-content:center;
+}
+.go span {
+  font-family:'Cormorant Garamond',serif;
+  color:var(--m-foam); font-size:1rem; font-style:italic;
+  letter-spacing:.04em;
+}
+
+/* ── BOOKING ── */
+#booking { background:var(--m-deep); }
+.bk-wrap {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:5rem; max-width:1000px; margin:3rem auto 0;
+}
+.bk-info-item { display:flex; gap:1.1rem; margin-bottom:2rem; }
+.bk-icon {
+  width:42px; height:42px; flex-shrink:0;
+  background:rgba(74,94,62,.25);
+  border:1px solid rgba(181,196,160,.15);
+  border-radius:2px;
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+}
+.bk-text h4 { color:var(--w-cream); font-size:.92rem; font-weight:500; margin-bottom:.25rem; }
+.bk-text p { color:rgba(212,224,196,.55); font-size:.83rem; line-height:1.55; font-weight:300; }
+.bk-form {
+  background:rgba(74,94,62,.12);
+  border:1px solid rgba(181,196,160,.12);
+  border-radius:2px; padding:2.2rem;
+}
+.fg { margin-bottom:1.2rem; }
+.fg label {
+  display:block; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+  color:rgba(212,224,196,.5); margin-bottom:.5rem;
+}
+.fg input, .fg select {
+  width:100%; background:rgba(247,242,232,.05);
+  border:1px solid rgba(181,196,160,.18);
+  border-radius:2px; padding:.75rem 1rem;
+  color:var(--w-cream); font-family:'Outfit',sans-serif; font-size:.9rem;
+  outline:none; cursor:none;
+  transition:border-color .2s;
+}
+.fg input::placeholder { color:rgba(212,224,196,.25); }
+.fg input:focus, .fg select:focus { border-color:var(--m-sage); }
+.fg select option { background:var(--m-dark); }
+.fg-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.fg-row .fg { margin-bottom:0; }
+.bk-btn {
+  width:100%; margin-top:.8rem;
+  background:var(--m-mid); border:1px solid var(--m-sage);
+  color:var(--w-cream); padding:.9rem;
+  font-family:'Outfit',sans-serif; font-size:.9rem; letter-spacing:.06em;
+  text-transform:uppercase; cursor:none; border-radius:2px;
+  transition:background .2s, transform .15s;
+}
+.bk-btn:hover { background:var(--m-sage); transform:translateY(-2px); }
+
+/* ── TESTI ── */
+#testi { background:var(--w-cream); }
+.testi-g {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:1.5rem; margin-top:3rem;
+  max-width:1140px; margin-left:auto; margin-right:auto;
+}
+.tc {
+  background:var(--w-rice);
+  border:1px solid var(--w-sand); border-radius:2px; padding:2rem;
+  transition:transform .25s, box-shadow .25s;
+}
+.tc:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(28,43,26,.07); }
+.tc-stars { color:var(--gold); letter-spacing:3px; font-size:.9rem; margin-bottom:1.1rem; }
+.tc-q {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem; font-style:italic;
+  color:var(--m-dark); line-height:1.7; margin-bottom:1.5rem;
+}
+.tc-auth { display:flex; align-items:center; gap:.8rem; }
+.tc-av {
+  width:38px; height:38px; border-radius:50%;
+  background:var(--m-pale); border:1.5px solid var(--m-dust);
+  display:flex; align-items:center; justify-content:center; font-size:1.1rem;
+}
+.tc-n { font-size:.88rem; font-weight:500; color:var(--m-dark); }
+.tc-s { font-size:.75rem; color:var(--text-lt); }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--m-deep);
+  border-top:1px solid rgba(181,196,160,.08);
+  padding:4.5rem 5rem 2.5rem;
+}
+.ft {
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:3rem; margin-bottom:3rem;
+}
+.fl-logo {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.9rem; font-weight:600; color:var(--w-cream);
+  text-decoration:none; display:block; margin-bottom:.9rem;
+}
+.fl-logo span { color:var(--m-dust); font-style:italic; }
+.fl-p { font-size:.85rem; color:rgba(212,224,196,.5); line-height:1.7; max-width:280px; margin-bottom:1.5rem; font-weight:300; }
+.socials { display:flex; gap:.7rem; }
+.soc {
+  width:34px; height:34px; border-radius:50%;
+  border:1px solid rgba(181,196,160,.18);
+  display:flex; align-items:center; justify-content:center;
+  font-size:.72rem; color:var(--m-dust); text-decoration:none;
+  transition:border-color .2s, background .2s;
+}
+.soc:hover { background:rgba(74,94,62,.3); border-color:var(--m-sage); }
+.fc h5 {
+  font-size:.72rem; letter-spacing:.12em; text-transform:uppercase;
+  color:rgba(212,224,196,.4); margin-bottom:1.3rem; font-weight:400;
+}
+.fc ul { list-style:none; }
+.fc ul li { margin-bottom:.7rem; }
+.fc ul a {
+  color:rgba(212,224,196,.55); text-decoration:none; font-size:.85rem;
+  font-weight:300; transition:color .2s;
+}
+.fc ul a:hover { color:var(--m-dust); }
+.fb {
+  border-top:1px solid rgba(181,196,160,.08);
+  padding-top:1.5rem; display:flex;
+  justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.8rem;
+}
+.fb p { font-size:.78rem; color:rgba(212,224,196,.3); }
+
+/* ── REVEAL ── */
+.rv { opacity:0; transform:translateY(28px); transition:opacity .65s, transform .65s; }
+.rv.in { opacity:1; transform:none; }
+.rv.d1 { transition-delay:.1s; }
+.rv.d2 { transition-delay:.2s; }
+.rv.d3 { transition-delay:.3s; }
+
+/* ── TOAST ── */
+.toast {
+  position:fixed; bottom:2rem; right:2rem; z-index:9999;
+  background:var(--m-dark);
+  border:1px solid rgba(181,196,160,.2);
+  border-left:3px solid var(--m-sage);
+  color:var(--m-foam); padding:.9rem 1.4rem;
+  border-radius:2px; font-size:.88rem;
+  transform:translateX(130%);
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 8px 32px rgba(0,0,0,.25);
+  max-width:320px;
+}
+.toast.on { transform:translateX(0); }
+
+@media(max-width:900px){
+  nav,nav.scrolled{ padding:1rem 1.5rem; }
+  .nav-links{ display:none; }
+  section,footer{ padding:4rem 1.5rem; }
+  #gallery{ padding:4rem 1.5rem; }
+  .about-wrap,.bk-wrap,.ft{ grid-template-columns:1fr; gap:2rem; }
+  .menu-g,.cats-g,.testi-g{ grid-template-columns:1fr; }
+  .stats{ grid-template-columns:1fr 1fr; }
+  .gal-g{ grid-template-columns:repeat(2,1fr); grid-template-rows:auto; }
+  .gi.w2,.gi.h2{ grid-column:span 1; grid-row:span 1; }
+  .matcha-ring{ display:none; }
+  #cur,#cur-r{ display:none; }
+  body{ cursor:auto; }
+  *{ cursor:auto; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Paw<span>Cat</span>Cafe</a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#cats">Kucing</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+    <li><a href="#booking" class="nav-pill">Reservasi</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-texture"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-c">
+    <div class="hero-eyebrow">Bogor · Buka Setiap Hari 10:00–22:00</div>
+    <h1 class="hero-h">Kopi, Matcha,<br><em>Kucing</em> &amp;<br>Ketenangan.</h1>
+    <p class="hero-p">Sebuah sanctuary di mana aroma matcha berpadu dengan kehangatan kucing. Lepaskan penat, nikmati minuman pilihan kami, dan habiskan waktu bersama penghuni berbulu kami.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-solid">Reservasi Meja</a>
+      <a href="#menu" class="btn-line">Lihat Menu</a>
+    </div>
+  </div>
+
+  <!-- Hero right image -->
+  <div class="hero-img-wrap">
+    <div class="hero-img-ring r1-svg"></div>
+    <div class="hero-img-ring r2-svg"></div>
+    <img src="https://images.unsplash.com/photo-1571566882372-1598d88abd90?w=800&auto=format&fit=crop&q=80" alt="Kucing di Cat Cafe" class="hero-photo">
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><span class="stat-n" data-c="12">0</span><span class="stat-l">Kucing Penghuni</span></div>
+  <div class="stat"><span class="stat-n" data-c="48">0</span><span class="stat-l">Pilihan Menu</span></div>
+  <div class="stat"><span class="stat-n" data-c="1">0</span><span class="stat-l">Tahun Berdiri</span></div>
+  <div class="stat"><span class="stat-n" data-c="1200">0</span><span class="stat-l">Pelanggan Puas</span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-img-wrap rv">
+      <div class="about-img"><img src="matchacat.png" alt="Interior PawCatCafe" style="width:100%;height:100%;object-fit:cover;"></div>
+      <div class="about-tag"><strong>⭐ 4.9</strong><span>Google Reviews</span></div>
+    </div>
+    <div class="rv d1">
+      <div class="eyebrow">Tentang PawCatCafe</div>
+      <h2 class="sh">Surga Pecinta<br><em>Matcha &amp; Kucing</em></h2>
+      <p class="sub">Hadir sejak 2025, PawCatCafe adalah tempat pelarian dari hiruk-pikuk kota. Kami percaya kehadiran kucing menurunkan stres, dan matcha membawa keseimbangan. Dua hal terbaik dalam satu ruang.</p>
+      <div class="feats">
+        <div class="feat"><i>🏥</i><h4>Kucing Sehat Terawat</h4><p>Vaksin rutin dan diperiksa dokter hewan terpercaya setiap bulan.</p></div>
+        <div class="feat"><i>🍵</i><h4>Matcha Premium</h4><p>Menggunakan ceremonial grade matcha dari Kyoto, Jepang.</p></div>
+        <div class="feat"><i>🌿</i><h4>Ramah Lingkungan</h4><p>Kemasan biodegradable dan daur ulang di setiap sudut kafe.</p></div>
+        <div class="feat"><i>📸</i><h4>Ruang Instagramable</h4><p>Desain botanical dengan pencahayaan alami yang sempurna.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-top rv">
+    <div>
+      <div class="eyebrow">Menu Pilihan</div>
+      <h2 class="sh">Minuman &amp; <em>Makanan</em></h2>
+    </div>
+    <div class="tabs">
+      <button class="tab on" data-t="all">Semua</button>
+      <button class="tab" data-t="coffee">Kopi</button>
+      <button class="tab" data-t="noncoffee">Non-Kopi</button>
+      <button class="tab" data-t="food">Makanan</button>
+    </div>
+  </div>
+  <div class="menu-g" id="mg"></div>
+</section>
+
+<!-- CATS -->
+<section id="cats">
+  <div style="max-width:1140px;margin:0 auto">
+    <div class="eyebrow rv" style="color:var(--m-dust)"><span style="background:var(--m-sage);display:inline-block;width:28px;height:1px;vertical-align:middle"></span>&nbsp;Penghuni Kami</div>
+    <h2 class="sh sh-lt rv">Temui Kucing<br><em>Kesayangan Kami</em></h2>
+    <p class="sub sub-lt rv">Setiap kucing hadir dengan kepribadian unik, siap menemanimu bersantai.</p>
+  </div>
+  <div class="cats-g">
+    <div class="cc rv"><div class="cc-img"><img src="snowie.png" alt="Snowie" style="width:100%;height:100%;object-fit:cover;"></div><div class="cc-body"><h3>Snowie</h3><p>Persian · 3 thn · ♀</p><span class="cc-pill">Pemalu &amp; manis</span></div></div>
+    <div class="cc rv d1"><div class="cc-img"><img src="mujaer.png" alt="Mujaer" style="width:100%;height:100%;object-fit:cover;"></div><div class="cc-body"><h3>Mujaer</h3><p>Tabby · 6 minggu · ♂</p><span class="cc-pill">Super playful</span></div></div>
+    <div class="cc rv d2"><div class="cc-img"><img src="shiro.png" alt="Shiro" style="width:100%;height:100%;object-fit:cover;"></div><div class="cc-body"><h3>Shiro</h3><p>Himalayan · 2 thn · ♀</p><span class="cc-pill">Partner tidur siang</span></div></div>
+    <div class="cc rv d3"><div class="cc-img"><img src="poobert.png" alt="Poobert" style="width:100%;height:100%;object-fit:cover;"></div><div class="cc-body"><h3>Poobert</h3><p>Munchkin · 3 bulan · ♂</p><span class="cc-pill">Si bos besar</span></div></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gal-head rv">
+    <div class="eyebrow" style="color:var(--m-sage)"><span style="background:var(--m-muted);display:inline-block;width:28px;height:1px;vertical-align:middle"></span>&nbsp;Galeri Momen</div>
+    <h2 class="sh">Setiap Kunjungan<br><em>Penuh Kenangan</em></h2>
+  </div>
+  <div class="gal-g rv">
+    <div class="gi h2 w2" style="background-image:url('inte.png');background-size:cover;background-position:center;font-size:0"><div class="go"><span>PawCatCafe</span></div></div>
+    <div class="gi" style="background-image:url('snowie.png');background-size:cover;background-position:center;font-size:0"><div class="go"><span>Snowie</span></div></div>
+    <div class="gi" style="background-image:url('matcha.png');background-size:cover;background-position:center;font-size:0"><div class="go"><span>Matcha Ceremonial</span></div></div>
+    <div class="gi" style="background-image:url('poobert.png');background-size:cover;background-position:center;font-size:0"><div class="go"><span>Poobert makan</span></div></div>
+    <div class="gi w2" style="background-image:url('cookiesm.png');background-size:cover;background-position:center;font-size:0"><div class="go"><span>Matcha cookies</span></div></div>
+    <div class="gi" style="background-image:url('matchacat.png');background-size:cover;background-position:center;font-size:0"><div class="go"><span>Abu dan Matcha Latte</span></div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="eyebrow rv" style="color:var(--m-dust)"><span style="background:var(--m-sage);display:inline-block;width:28px;height:1px;vertical-align:middle"></span>&nbsp;Reservasi</div>
+    <h2 class="sh sh-lt rv">Pesan Meja,<br><em>Kucing Menunggu</em></h2>
+  </div>
+  <div class="bk-wrap">
+    <div class="rv">
+      <div class="bk-info-item"><div class="bk-icon">📍</div><div class="bk-text"><h4>Lokasi</h4><p>Jl. Taman Kucing No. 12<br>Bogor Tengah, Jawa Barat 16111</p></div></div>
+      <div class="bk-info-item"><div class="bk-icon">🕙</div><div class="bk-text"><h4>Jam Buka</h4><p>Senin–Jumat: 10.00 – 22.00<br>Sabtu–Minggu: 09.00 – 23.00</p></div></div>
+      <div class="bk-info-item"><div class="bk-icon">📞</div><div class="bk-text"><h4>Kontak</h4><p>+62 838 1911 7614<br>hello@pawcatcafe.id</p></div></div>
+      <div class="bk-info-item"><div class="bk-icon">🎫</div><div class="bk-text"><h4>Harga Masuk</h4><p>Weekday: Rp 35.000 / orang<br>Weekend: Rp 45.000 (incl. 1 minuman)</p></div></div>
+    </div>
+    <div class="bk-form rv d1">
+      <div class="fg"><label>Nama Lengkap</label><input type="text" placeholder="Nama kamu..."></div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="email@kamu.com"></div>
+      <div class="fg-row">
+        <div class="fg"><label>Tanggal</label><input type="date"></div>
+        <div class="fg"><label>Waktu</label><select><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option></select></div>
+      </div>
+      <div class="fg"><label>Jumlah Orang</label><select><option>1 Orang</option><option>2 Orang</option><option>3–4 Orang</option><option>5–6 Orang</option><option>7+ Orang (Grup)</option></select></div>
+      <button class="bk-btn" onclick="toast('Reservasi terkirim! Kami akan menghubungimu segera 🐾')">Konfirmasi Reservasi</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTI -->
+<section id="testi">
+  <div style="max-width:1140px;margin:0 auto">
+    <div class="eyebrow rv">Ulasan Pelanggan</div>
+    <h2 class="sh rv">Kata Mereka <em>Tentang Kami</em></h2>
+  </div>
+  <div class="testi-g">
+    <div class="tc rv"><div class="tc-stars">★★★★★</div><p class="tc-q">"Tempat paling nyaman! Matcha-nya authentic banget, dan kucing-kucingnya bikin tenang. Sudah langganan tiap minggu."</p><div class="tc-auth"><div class="tc-av">👩</div><div><div class="tc-n">Sari Dewi</div><div class="tc-s">Pelanggan sejak 2025</div></div></div></div>
+    <div class="tc rv d1"><div class="tc-stars">★★★★★</div><p class="tc-q">"Bawa keluarga, anak-anak senang banget main sama Poobert. Matcha Cookies-nya juga enak. Semua happy pulang dari sini!"</p><div class="tc-auth"><div class="tc-av">👨</div><div><div class="tc-n">Budi Santoso</div><div class="tc-s">Pelanggan keluarga</div></div></div></div>
+    <div class="tc rv d2"><div class="tc-stars">★★★★★</div><p class="tc-q">"Tidak bisa pelihara kucing di apartemen, jadi PawCatCafe jadi rumah kedua setiap weekend. Matcha latte terbaik Bogor!"</p><div class="tc-auth"><div class="tc-av">🧕</div><div><div class="tc-n">Nadia Putri</div><div class="tc-s">Food blogger</div></div></div></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft">
+    <div>
+      <a href="#" class="fl-logo">Paw<span>Cat</span>Cafe</a>
+      <p class="fl-p">Sanctuary kopi matcha dan kucing di jantung kota Bogor. Hadir untuk memberikan ketenangan di tengah kesibukanmu.</p>
+      <div class="socials">
+        <a href="#" class="soc">ig</a>
+        <a href="#" class="soc">tw</a>
+        <a href="#" class="soc">yt</a>
+        <a href="#" class="soc">tt</a>
+      </div>
+    </div>
+    <div class="fc"><h5>Navigasi</h5><ul><li><a href="#about">Tentang Kami</a></li><li><a href="#menu">Menu</a></li><li><a href="#cats">Kucing Kami</a></li><li><a href="#gallery">Galeri</a></li><li><a href="#booking">Reservasi</a></li></ul></div>
+    <div class="fc"><h5>Info</h5><ul><li><a href="#">Aturan Kunjungan</a></li><li><a href="#">Kebijakan Privasi</a></li><li><a href="#">FAQ</a></li><li><a href="#">Karier</a></li></ul></div>
+    <div class="fc"><h5>Kontak</h5><ul><li><a href="#">📍 Bogor Tengah, Jawa Barat</a></li><li><a href="#">📞 +62 838 1911 7614</a></li><li><a href="#">✉️ hello@pawcatcafe.id</a></li><li><a href="#">🕙 10:00 – 22:00</a></li></ul></div>
+  </div>
+  <div class="fb">
+    <p>© 2025 PawCatCafe · Dibuat dengan cinta di Bogor</p>
+    <p>Semua kucing kami hidup bahagia & sehat 🐾</p>
+  </div>
+</footer>
+
+<div class="toast" id="tk"></div>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'), curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button,.mc,.feat,.cc,.gi,.tc').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';curR.style.width='50px';curR.style.height='50px';cur.style.background='var(--m-dust)';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';curR.style.width='34px';curR.style.height='34px';cur.style.background='var(--m-mid)';});
+});
+
+/* NAV */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+/* COUNTER */
+function count(el,t){let n=0;const s=t/55;const i=setInterval(()=>{n=Math.min(n+s,t);el.textContent=Math.floor(n).toLocaleString('id-ID');if(n>=t)clearInterval(i);},22);}
+new IntersectionObserver(en=>{if(en[0].isIntersecting){document.querySelectorAll('[data-c]').forEach(e=>count(e,+e.dataset.c));}},{threshold:.5}).observe(document.querySelector('.stats'));
+
+/* REVEAL */
+const ro=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>ro.observe(e));
+
+/* MENU DATA */
+const items=[
+  {n:'Matcha Latte',d:'Ceremonial grade matcha, dikocok dengan chasen tradisional, susu oat creamy.',p:'Rp 42.000',img:'matcha.png',b:'Signature',t:'noncoffee'},
+  {n:'Cat Paw Latte',d:'Espresso double shot dengan foam susu berbentuk cakar kucing yang menggemaskan.',p:'Rp 42.000',img:'pawlatte.png',b:'Best Seller',t:'coffee'},
+  {n:'Forest Cold Brew',d:'Cold brew 18 jam dengan simple syrup gula aren dan es kristal bening.',p:'Rp 38.000',img:'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400&auto=format&fit=crop&q=80',b:null,t:'coffee'},
+  {n:'Matcha Mojito',d:'Mocktail segar matcha ceremonial, mint garden fresh, lime, dan soda tonic.',p:'Rp 35.000',img:'matchamo.png',b:null,t:'noncoffee'},
+  {n:'Sea Salt Cookies',d:'Cookies cokelat lumer dengan sentuhan asin dari sea salt.',p:'Rp 15.000/3pcs',img:'cookies.png',b:'Baru',t:'food'},
+  {n:'Matcha Cookies',d:'Cookies dengan matcha ceremonial, rasanya creamy.',p:'Rp 18.000/3pcs',img:'cookiesm.png',b:'Best Seller',t:'food'},
+];
+function render(f){
+  const g=document.getElementById('mg');
+  const list=f==='all'?items:items.filter(i=>i.t===f);
+  g.innerHTML=list.map(i=>`
+    <div class="mc rv">
+      <div class="mc-img" style="padding:0;overflow:hidden;position:relative"><img src="${i.img}" alt="${i.n}" style="width:100%;height:100%;object-fit:cover;">${i.b?`<span class="mc-badge">${i.b}</span>`:''}</div>
+      <div class="mc-body">
+        <h3>${i.n}</h3><p>${i.d}</p>
+        <div class="mc-foot"><span class="price">${i.p}</span>
+        <button class="add" onclick="toast('${i.n} ditambahkan ke pesanan!')">+</button></div>
+      </div>
+    </div>`).join('');
+  setTimeout(()=>g.querySelectorAll('.rv').forEach(e=>e.classList.add('in')),40);
+}
+render('all');
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+  t.classList.add('on'); render(t.dataset.t);
+}));
+
+/* TOAST */
+let tid;
+function toast(msg){
+  const el=document.getElementById('tk');
+  el.textContent='🍵 '+msg; el.classList.add('on');
+  clearTimeout(tid); tid=setTimeout(()=>el.classList.remove('on'),3200);
+}
+</script>
+</body>
+</html>
